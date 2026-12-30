@@ -29,22 +29,28 @@ const Profile = ({ closePopup }) => {
 
   
 
- if (!user) {
+ if (loading) {
+  return (
+    <div className="fixed inset-0 flex justify-center items-center z-50">
+      <div className="bg-white text-black px-8 py-4 rounded-lg shadow-lg">
+        Loading Profile...
+      </div>
+    </div>
+  );
+}
+
+if (!user) {
   return (
     <div className="fixed inset-0 flex justify-center items-center z-50">
       <div className="bg-white text-black px-8 py-6 rounded-lg shadow-lg text-center">
-
-        <p className="text-lg font-medium mb-5">
+        <p className="mb-5">
           Please login to view your profile.
         </p>
 
-        <button
-          onClick={closePopup}
-          className="bg-red-600 text-white px-6 py-2 rounded-md hover:bg-red-700"
-        >
+        <button onClick={closePopup}
+          className="bg-red-600 text-white px-6 py-2 rounded-md">
           OK
         </button>
-
       </div>
     </div>
   );
