@@ -27,14 +27,34 @@ const Profile = ({ closePopup }) => {
 
   }, []);
 
-  if (loading) {
-    return <h2>Loading Profile...</h2>;
-  }
+  
 
-  if (!user) {
-    return <h2>Please login to view your profile.</h2>;
-  }
+ if (!user) {
+  return (
+    <div className="fixed inset-0 flex justify-center items-center z-50">
+      <div className="bg-white text-black px-8 py-6 rounded-lg shadow-lg text-center">
 
+        <p className="text-lg font-medium mb-5">
+          Please login to view your profile.
+        </p>
+
+        <button
+          onClick={closePopup}
+          className="bg-red-600 text-white px-6 py-2 rounded-md hover:bg-red-700"
+        >
+          OK
+        </button>
+
+      </div>
+    </div>
+  );
+}
+
+  const handleLogout = () => {
+  localStorage.removeItem("token");
+  alert("Logged out successfully!");
+  closePopup();
+};
   
 return (
   <div className="min-h-screen flex justify-center items-center p-5 profile-block">
@@ -90,9 +110,12 @@ return (
 
       <hr className="border-gray-600 my-6" />
 
-      <button className="w-full bg-red-600 hover:bg-red-700 py-3 rounded-md font-semibold">
-        Logout
-      </button>
+            <button
+                onClick={handleLogout}
+                className="w-full bg-red-600 hover:bg-red-700 py-3 rounded-md font-semibold"
+            >
+                Logout
+            </button>
 
     </div>
   </div>

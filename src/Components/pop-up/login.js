@@ -76,7 +76,7 @@ const Login = ({ closePopup }) => {
 
 
   return (
-    <div className='pop-up space-y-4 p-10 text-center rounded-md shadow-md absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white'>
+    <div className='pop-up space-y-4 p-10 text-center rounded-md shadow-md absolute top-80 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white'>
       <h2 className='font-semibold text-lg text-center'> {isSignup ? "Create Account" : "Sign In"}</h2>
 
       {isSignup && (
