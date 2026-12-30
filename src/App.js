@@ -12,21 +12,29 @@ import Profile from "./Components/Profile/Profile";
 function App() {
   const [showLogin, setShowLogin] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState( !!localStorage.getItem("token"));
+  
 
   return (
     <div className="App relative">
       <NavBar />
 
-      <button
-        className="profile-button"
-        onClick={() => setShowProfile(!showProfile)}
-      >
-        My Profile
-      </button>
+     {isLoggedIn && (
+  <button
+    className="profile-button"
+    onClick={() => setShowProfile(true)}
+  >
+    My Profile
+  </button>
+)}
 
-      {showProfile && (
-        <Profile closePopup={() => setShowProfile(false)} />
-      )}
+     {showProfile && (
+  <Profile
+    closePopup={() => setShowProfile(false)}
+    onLogout={() => setIsLoggedIn(false)}
+  />
+)}
+      
 
       <Banner onLoginClick={() => setShowLogin(true)} />
 
@@ -36,7 +44,10 @@ function App() {
       <RowPost url={horror} title="HorrorMovies" />
 
       {showLogin && (
-        <Login closePopup={() => setShowLogin(false)} />
+        <Login
+  closePopup={() => setShowLogin(false)}
+  onLoginSuccess={() => setIsLoggedIn(true)}
+/>
       )}
 
       <Footer />

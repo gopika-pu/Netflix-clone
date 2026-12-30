@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import './Profile.css'
 
-const Profile = ({ closePopup }) => {
+const Profile = ({ closePopup, onLogout }) => {
 
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -59,6 +59,7 @@ if (!user) {
   const handleLogout = () => {
   localStorage.removeItem("token");
   alert("Logged out successfully!");
+  onLogout();
   closePopup();
 };
   

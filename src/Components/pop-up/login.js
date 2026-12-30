@@ -2,7 +2,7 @@ import axios from 'axios'
 import React, { useState } from 'react'
 import './login.css';
 
-const Login = ({ closePopup }) => {
+const Login = ({ closePopup, onLoginSuccess }) => {
 
   const [isSignup, setIsSignup] = useState(false);
   const [email, setEmail] = useState("");
@@ -48,6 +48,7 @@ const Login = ({ closePopup }) => {
 
   // Save JWT token
   localStorage.setItem("token", token);
+  onLoginSuccess();
 
   // Fetch logged-in user's profile
   axios.get("http://localhost:5000/profile", {
