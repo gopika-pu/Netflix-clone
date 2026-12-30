@@ -44,13 +44,28 @@ const Login = ({ closePopup }) => {
 
   axios.post(url, payload)
     .then(res => {
-      localStorage.setItem("token", res.data.access_token);
+  const token = res.data.access_token;
 
-      alert(isSignup ? "Signup Successful" : "Login Successful");
+  // Save JWT token
+  localStorage.setItem("token", token);
 
-      closePopup(); // Close popup after success
-      setIsSignup(false); // Reset back to login mode
-    })
+  // Fetch logged-in user's profile
+  axios.get("http://localhost:5000/profile", {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  })
+  .then(profileRes => {
+    console.log("User Profile:", profileRes.data);
+  })
+  .catch(profileError => {
+    console.log("Profile API Error:", profileError.response?.data || profileError.message);
+  });
+
+  alert(isSignup ? "Signup Successful" : "Login Successful");
+  closePopup();
+  setIsSignup(false);
+})
     .catch(err => {
       alert(isSignup ? "Signup Failed" : "Login Failed");
       console.log(err);
